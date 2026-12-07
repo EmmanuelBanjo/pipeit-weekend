@@ -1,21 +1,26 @@
-# pipeit-weekend
+# PipeIt Weekend: my CI/CD pipeline
 
-A small, hands-on CI/CD learning project built with **GitHub Actions**. Every push runs a test, builds a status web page with a custom-made action, and publishes that page to **GitHub Pages**.
+[![pipeline](https://github.com/EmmanuelBanjo/pipeit-weekend/actions/workflows/pipeline.yml/badge.svg)](https://github.com/EmmanuelBanjo/pipeit-weekend/actions/workflows/pipeline.yml)
 
-Built as part of the *PipeIt Weekend* course from SKILL.SCH.
+**Live site:** https://emmanuelbanjo.github.io/pipeit-weekend/
 
-**Live page:** https://emmanuelbanjo.github.io/pipeit-weekend/
+A CI/CD pipeline I built with **GitHub Actions** during *PipeIt Weekend* by SKILL.SCH. Every change I push is tested, a status web page is built by **my own custom GitHub Action**, and the result is published to **GitHub Pages** automatically. It also rebuilds itself every morning on a schedule.
 
 ---
 
 ## What it does
 
 ```
-push to main ──▶ test ──▶ build ──▶ deploy
-                  │         │          │
-          tests/check.sh    │     GitHub Pages
-                            │
-             build-card action → site/index.html
+push to main / daily schedule / "Run workflow" button
+        │
+        ▼
+      test   ──▶ bash tests/check.sh   (stops the pipeline if something is wrong)
+        │
+        ▼
+      build  ──▶ my action: .github/actions/build-card   (makes site/index.html)
+        │
+        ▼
+      deploy ──▶ GitHub Pages   (the live site above)
 ```
 
 1. **Test**: `tests/check.sh` checks the repository.
@@ -122,8 +127,31 @@ bash tests/check.sh
 
 ---
 
+## What I learned
+
+- Workflows live in `.github/workflows` and run on triggers: `push`, `pull_request`, `schedule` and `workflow_dispatch`.
+- `needs:` makes jobs run in order, so a failing test stops a broken site from going live.
+- How to write and reuse my own action with inputs and outputs.
+- How to read a red run's log and fix it.
+
+---
+
+## What I would add next
+
+- [ ] Run the checks on pull requests only and protect the `main` branch
+- [ ] Add a second test
+- [ ] Publish my action so other repos can use it
+
+---
+
 ## Built with
 
 - [GitHub Actions](https://docs.github.com/actions): workflows and composite actions
 - [GitHub Pages](https://pages.github.com/): hosting
 - Bash: tests and page generation
+
+---
+
+## About
+
+Built by **Emmanuel Banjo** during [PipeIt Weekend](https://skill-sch.com/pipeit) by SKILL.SCH.
