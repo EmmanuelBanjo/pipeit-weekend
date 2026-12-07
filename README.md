@@ -1,8 +1,12 @@
 # PipeIt Weekend: my CI/CD pipeline
 
+[![pipeit Weekend 2026 · Verified by SKILL.SCH](screenshots/pipeit_badge.png)](https://skill-sch.com/certificate/pipeit-efa9145a74e4)
+
+
 [![pipeline](https://github.com/EmmanuelBanjo/pipeit-weekend/actions/workflows/pipeline.yml/badge.svg)](https://github.com/EmmanuelBanjo/pipeit-weekend/actions/workflows/pipeline.yml)
 
 **Live site:** https://emmanuelbanjo.github.io/pipeit-weekend/
+![live_page](screenshots/live_pipeline.png)
 
 A CI/CD pipeline I built with **GitHub Actions** during *PipeIt Weekend* by SKILL.SCH. Every change I push is tested, a status web page is built by **my own custom GitHub Action**, and the result is published to **GitHub Pages** automatically. It also rebuilds itself every morning on a schedule.
 
