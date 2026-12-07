@@ -34,7 +34,7 @@ jobs:
         uses: ./.github/actions/build-card
         with:
           name: Emmanuel Banjo
-          message: I built this myself as an evidence for personal development on 07/12/2026 
+          message: Built automatically by my own GitHub Action 
           
       - name: Package the website
         uses: actions/upload-pages-artifact@v5
